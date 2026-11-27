@@ -1,5 +1,16 @@
 # Novedades
 
+## 27 de noviembre de 2026
+
+### 🔧 «Acerca de», más claro
+
+- Donde pone **Móvil** ya sale bien el nombre del teléfono: antes ponía «google Pixel 9 Pro XL»,
+  con la marca en minúscula y repetida en algunos móviles; ahora pone «Google Pixel 9 Pro XL». Es
+  el dato que hace falta si tienes que contar un fallo. Como siempre, **solo se ve en la pantalla**:
+  no se manda a ningún sitio.
+- La tarjeta del **café** ya va con los mismos colores que la pantalla, con un borde finito, en vez
+  de destacar como si fuera un anuncio. Sigue siendo voluntario y no desbloquea nada.
+
 ## 22 de octubre de 2026
 
 ### 🖥️ Barquitos en el monitor

@@ -1,5 +1,37 @@
 # Historial de Cambios
 
+## 27-11-2026 [1.2.1] — «Acerca de»: el móvil con su nombre bueno y el café a juego con la pantalla
+
+Petición de Javier **para todas sus apps** (hecho ya en Audio AyaTu 0.14.35 y en Rutas AyaTu). En
+Barquitos las dos líneas del móvil ya estaban desde la 1.1.1, pero mal:
+
+### Corregido
+
+- **`ui/common/Dispositivo.kt`** (nuevo) con `nombreDeMovil(fabricante, modelo)`: el fabricante
+  **con mayúscula** y el modelo, **sin repetir el fabricante** si el modelo ya lo lleva. La causa
+  del fallo: se pegaban `Build.MANUFACTURER` y `Build.MODEL` a pelo, y `MANUFACTURER` viene en
+  **minúscula** en casi todos los móviles, así que en el Pixel de Javier salía «google Pixel 9 Pro
+  XL», y en un Xiaomi habría salido «Xiaomi Xiaomi 13». La regla va aparte y es **pura** porque los
+  valores de `Build` no se pueden fingir en una prueba de JVM.
+- **`ui/about/AboutScreen.kt`**: la línea «Móvil» usa esa regla. La de «Android
+  `Build.VERSION.RELEASE` (API `SDK_INT`)» se queda igual. Los dos datos **solo se enseñan en
+  pantalla**: no se envían a ningún sitio, así que la seguridad de los datos de la ficha no cambia.
+
+### Cambiado
+
+- **`ui/about/AboutScreen.kt`** (`CoffeeCard`): la tarjeta del café lleva ahora **los colores de la
+  pantalla que la contiene**, que es la regla global: fondo **transparente** (se ve el mar del
+  fondo, igual que el resto de «Acerca de»), borde fino de `outlineVariant` —el de los
+  separadores—, texto en `onSurfaceVariant` y el acento (`primary`) **solo en el título**. Antes
+  era una tarjeta `surfaceVariant` con el borde en el color de acento al 50 %, y resaltaba más que
+  cualquier otra cosa de la pantalla; parecía un anuncio pegado encima.
+
+### Comprobado
+
+- `DispositivoTest` (nueva, 4 pruebas): el fabricante en minúscula, el modelo que ya trae la marca,
+  la marca que aparece pero no al principio («hmd» + «Nokia X20» → «Hmd Nokia X20») y los huecos y
+  los valores vacíos. **73 pruebas sin fallos.**
+
 ## 23-10-2026 — Política de privacidad publicada de verdad (GitHub Pages)
 
 Sin cambios en la app (sigue la 1.2.0, `versionCode` 5). La consola de Google decía que la política

@@ -61,7 +61,7 @@ Dos detalles de los que depende todo lo visual:
 Hace falta JDK 17 y el SDK de Android (`local.properties` → `sdk.dir`).
 
 ```bash
-./gradlew testDebugUnitTest   # 69 pruebas: motor, IA, red, sonido, gestos y tamaño de ventana
+./gradlew testDebugUnitTest   # 73 pruebas: motor, IA, red, sonido, gestos, ventana y móvil
 ./gradlew assembleDebug       # APK de depuración
 ./gradlew bundleRelease       # .aab firmado para Google Play (necesita keystore.properties)
 ```

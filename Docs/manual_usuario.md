@@ -155,7 +155,7 @@ lo que hay elegido sin necesidad de abrirlo.
   - *Vibración* — un toque corto al acertar, uno largo al hundir.
 - **Aspecto** — como el sistema, claro u oscuro.
 - **Tu nombre** — el que sale en la partida.
-- **Acerca de** — la versión.
+- **Acerca de** — la versión, qué móvil es el tuyo, qué Android lleva y el café.
 
 ---
 
@@ -163,9 +163,11 @@ lo que hay elegido sin necesidad de abrirlo.
 
 - **Novedades** — lo que ha cambiado en cada versión, en lenguaje normal.
 - **Manual** — esto que estás leyendo.
-- **Acerca de** — la versión de la app, qué móvil es el tuyo y qué Android lleva (lo que hace falta
-  si hay que preguntar por un fallo), y la invitación a un café al desarrollador. Es voluntario:
-  no desbloquea nada.
+- **Acerca de** — la versión de la app, qué móvil es el tuyo («Google Pixel 9 Pro XL», marca y
+  modelo) y qué Android lleva con su nivel de API (lo que hace falta si hay que preguntar por un
+  fallo), y la invitación a un café al desarrollador. Es voluntario: no desbloquea nada, y el
+  enlace de pago se abre en el navegador, fuera de la app. Lo del móvil y el Android **solo se ve
+  ahí**: la app no lo envía a ningún sitio.
 - **Registro** — todo lo que va haciendo la app, con fecha y hora: arranques, partidas, flotas
   colocadas, barcos hundidos, finales de partida, avisos y errores. Se guarda en ficheros de texto
   que van rotando cuando se llenan (las flechas `‹` y `›` pasan de uno a otro).

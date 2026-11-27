@@ -10,7 +10,7 @@ datos que se tratan, versión). Al final está la lista de comprobaciones antes 
 | Campo | Valor |
 |---|---|
 | `applicationId` | `com.ayatu.barquitos` |
-| `versionName` / `versionCode` | `1.2.0` / `5` |
+| `versionName` / `versionCode` | `1.2.1` / `6` |
 | `minSdk` | 24 (Android 7.0) |
 | `targetSdk` / `compileSdk` | 36 |
 | Formato de subida | Android App Bundle (`.aab`) |
@@ -156,15 +156,17 @@ para dos jugadores con el mismo WiFi. Estadísticas y medallas. Sin anuncios, si
 conexión.
 ```
 
-### Textos de la versión (notas de la versión 1.2.0)
+### Textos de la versión (notas de la versión 1.2.1)
 
-Para cuando acabe la revisión de la 1.0.0 (la 1.0.1, la 1.1.0 y la 1.1.1 quedaron descartadas sin
-subirse).
+Para cuando acabe la revisión de la 1.0.0 (la 1.0.1, la 1.1.0, la 1.1.1 y la 1.2.0 quedaron
+descartadas sin subirse, así que estas notas cuentan todo lo que ha cambiado desde la 1.0.0).
 
 ```
 <es-ES>
 - Barquitos en el monitor: en modo escritorio, en tablet o con el móvil tumbado, la batalla se
   reparte en dos columnas y se juega con ratón y teclado.
+- «Acerca de» más claro: el modelo del móvil bien escrito y la invitación al café a juego con la
+  pantalla.
 - Aplausos de verdad al ganar la partida.
 - El botón del final dice ahora «Al puerto (reiniciar)», para que quede claro que vuelve al
   principio.
@@ -179,6 +181,7 @@ subirse).
 - Two players over WiFi: the game is announced two ways at once, so the other phone finds it even
   if the router drops the first one.
 - Desktop mode, tablets and landscape: the battle splits into two columns and plays with a mouse.
+- Tidier "About" screen: the phone model reads properly and the coffee card matches the screen.
 </en-US>
 ```
 
@@ -199,6 +202,29 @@ subirse).
 
 No se piden: ubicación, cámara, micrófono, contactos, almacenamiento ni identificadores de
 publicidad.
+
+### El café: enlace de pago externo
+
+En «Acerca de» hay una tarjeta «☕ ¿Te gusta la app? / Invita a un café al desarrollador» que abre
+en el **navegador** el Payment Link de Stripe `https://buy.stripe.com/fZu3cvemddIJ6jN9Yl3cc00` (el
+mismo en todas las apps de AyaTu). Comprobado contra la **política de pagos de Google Play**:
+
+- Es una **propina voluntaria**: no desbloquea nada, no quita anuncios (no hay) y no da acceso a
+  ninguna función ni a ningún contenido de la app. La política solo obliga a usar la facturación de
+  Google Play cuando se compra algo **dentro** de la app; las donaciones quedan fuera.
+- El pago **no ocurre dentro de la app**: se abre el navegador con un enlace de Stripe.
+- No hay que declarar nada en la consola: **no son compras integradas**, no cambia la **seguridad
+  de los datos** (la app no recoge ni envía nada; el pago lo gestiona Stripe en su web) ni la
+  **clasificación de contenido**. La ficha no debe anunciarlo como «compra».
+- En la ficha no se dice que la app tenga compras; la **descripción completa** sigue diciendo que
+  es gratis, sin anuncios y sin compras, lo cual es cierto.
+
+### El móvil y la versión de Android en «Acerca de»
+
+«Acerca de» enseña el modelo del móvil (`Build.MANUFACTURER` + `Build.MODEL`) y la versión de
+Android con su nivel de API, para poder contar un fallo. **Solo se enseñan en pantalla**: no se
+guardan fuera del móvil ni se envían a ningún sitio, así que **no** cuentan como recogida de datos
+en el formulario del apartado 4.
 
 ---
 
@@ -352,6 +378,8 @@ https://javieriglesias.github.io/Barquitos_AyaTu/privacidad.html
 - [ ] Después de guardar: **Publicar información general → Enviar cambios a revisión**, hasta que
       no quede el aviso de «cambios sin enviar a revisión».
 - [ ] Sonido comprobado en un móvil real con «Probar el sonido», en Ajustes.
+- [ ] La tarjeta del café abre el enlace de Stripe en el navegador y sigue siendo voluntaria (ver
+      «El café: enlace de pago externo», apartado 3).
 - [ ] Si ha cambiado la interfaz, repasada también en una ventana ancha (modo escritorio o móvil
       tumbado): dos columnas, nada cortado y el contenido centrado.
 

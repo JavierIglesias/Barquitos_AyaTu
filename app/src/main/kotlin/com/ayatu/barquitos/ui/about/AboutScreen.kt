@@ -25,6 +25,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -35,6 +36,7 @@ import com.ayatu.barquitos.BuildConfig
 import com.ayatu.barquitos.R
 import com.ayatu.barquitos.log.BarquitosLogger
 import com.ayatu.barquitos.ui.common.BarquitosScreen
+import com.ayatu.barquitos.ui.common.nombreDeMovil
 import com.ayatu.barquitos.ui.common.onMultiFingerTap
 
 /**
@@ -97,10 +99,7 @@ fun AboutScreen(onBack: () -> Unit, onLog: () -> Unit) {
                     },
                 ),
             )
-            InfoRow(
-                stringResource(R.string.about_device),
-                "${Build.MANUFACTURER} ${Build.MODEL}",
-            )
+            InfoRow(stringResource(R.string.about_device), nombreDeMovil())
             InfoRow(
                 stringResource(R.string.about_android),
                 "${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})",
@@ -143,14 +142,25 @@ private fun InfoRow(label: String, value: String, modifier: Modifier = Modifier)
     }
 }
 
-/** La invitación al café, con la taza centrada encima del texto. */
+/**
+ * La invitación al café, con la taza centrada encima del texto.
+ *
+ * Lleva **los colores de la pantalla que la contiene** (Javier, 27-11-2026), para que quede
+ * homogénea y no parezca un anuncio pegado encima: el fondo es el de la pantalla (transparente, que
+ * se vea el mar), el borde es fino y del color de los separadores, el texto va en el gris del resto
+ * de las líneas y el acento se queda **solo en el título**. Antes era una tarjeta `surfaceVariant`
+ * con el borde en el color de acento y resaltaba más que cualquier otra cosa de «Acerca de».
+ */
 @Composable
 private fun CoffeeCard(onClick: () -> Unit) {
     Card(
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant,
+            containerColor = Color.Transparent,
+            contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
         ),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.5f)),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        // Sin elevación: una tarjeta transparente con sombra debajo se ve rara.
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         modifier = Modifier.fillMaxWidth().clickable(onClick = onClick),
     ) {
         Column(
