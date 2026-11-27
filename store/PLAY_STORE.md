@@ -16,7 +16,7 @@ datos que se tratan, versión). Al final está la lista de comprobaciones antes 
 | Formato de subida | Android App Bundle (`.aab`) |
 | Firma | Almacén `barquitos-release.jks`, alias `barquitos` (ver «Clave de firma») |
 | Idiomas | Español (por defecto) e inglés |
-| Tamaño real del APK de publicación | **1,54 MB** (sin imágenes; el único fichero de audio son los aplausos, 132 KB) |
+| Tamaño real del APK de publicación | **1,55 MB** (sin imágenes; el único fichero de audio son los aplausos, 132 KB) |
 
 Compilar la versión de publicación:
 

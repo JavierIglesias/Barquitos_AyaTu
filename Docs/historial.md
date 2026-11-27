@@ -31,6 +31,11 @@ Barquitos las dos líneas del móvil ya estaban desde la 1.1.1, pero mal:
 - `DispositivoTest` (nueva, 4 pruebas): el fabricante en minúscula, el modelo que ya trae la marca,
   la marca que aparece pero no al principio («hmd» + «Nokia X20» → «Hmd Nokia X20») y los huecos y
   los valores vacíos. **73 pruebas sin fallos.**
+- Versión de publicación firmada y verificada con  (CN=Javier Iglesias, AyaTu),
+   6 y  1.2.1; APK de **1,55 MB** (antes 1,54). En
+  .
+- **No instalada en el móvil de Javier**: el Pixel no estaba conectado por adb (
+  vacío), así que se quedó con la 1.2.0 (vc5).
 
 ## 23-10-2026 — Política de privacidad publicada de verdad (GitHub Pages)
 
