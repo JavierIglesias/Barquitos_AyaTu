@@ -41,6 +41,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ayatu.barquitos.BarquitosApplication
 import com.ayatu.barquitos.R
+import com.ayatu.barquitos.log.LogFileProvider
 import com.ayatu.barquitos.ui.common.BarquitosScreen
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -171,8 +172,13 @@ fun LogScreen(onBack: () -> Unit, viewModel: LogViewModel = viewModel()) {
                 val file = selected ?: return@IconButton
                 val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
                 val intent = Intent(Intent.ACTION_SEND).apply {
-                    type = "text/plain"
+                    // El tipo va por tres sitios porque cada app mira uno: el del Intent, el del
+                    // clipData y el que conteste LogFileProvider al preguntar por el Uri. Sin el
+                    // clipData, WhatsApp manda el fichero con el nombre del Uri y sin tipo.
+                    type = LogFileProvider.TEXTO
                     putExtra(Intent.EXTRA_STREAM, uri)
+                    putExtra(Intent.EXTRA_SUBJECT, file.name)
+                    clipData = ClipData.newRawUri(file.name, uri)
                     addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 }
                 context.startActivity(

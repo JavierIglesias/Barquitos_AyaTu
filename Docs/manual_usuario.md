@@ -175,7 +175,9 @@ lo que hay elegido sin necesidad de abrirlo.
     desde **Acerca de**, tocando la pantalla **con tres dedos a la vez**. Es el mismo gesto que en
     Rutas AyaTu y Audio AyaTu.
   - El icono de **copiar** mete todo el fichero en el portapapeles, para pegarlo en un chat.
-  - El de **compartir** manda el fichero entero.
+  - El de **compartir** manda el fichero entero, como texto: al otro lado llega un
+    `Barquitos.log` que se abre con cualquier cosa (antes WhatsApp lo guardaba como «.bin» y no
+    había manera de abrirlo).
   - También puedes mantener pulsado el texto para seleccionar solo un trozo.
 
 Si algo va mal, lo primero que ayuda es el registro.

@@ -1,5 +1,35 @@
 # Historial de Cambios
 
+## 28-11-2026 [1.2.2] — El registro compartido llega como «.log» de texto, no como «.bin»
+
+Petición de Javier **para todas sus apps** (arreglado primero en Águeda 1.15.2). Al compartir el
+registro por WhatsApp llegaba un fichero **«.bin»** que no se abre con nada, en vez del
+`Barquitos.log` legible.
+
+**Causa**: `FileProvider.getType()` —el de AndroidX— saca el tipo de la **extensión**, y Android no
+conoce «.log», así que contesta `application/octet-stream`. Poner `type = "text/plain"` en el Intent
+no bastaba (ya estaba puesto): la app que recibe el fichero **le pregunta el tipo al proveedor**, no
+al Intent, y WhatsApp hace caso a lo que contesta el proveedor.
+
+### Corregido
+
+- **`log/LogFileProvider.kt`** (nuevo): un `FileProvider` propio que contesta `text/plain` cuando el
+  `Uri` acaba en `.log` y delega en el de AndroidX para todo lo demás. La decisión está en
+  `esRegistro(nombre)`, **pura**, para poder probarla sin Android.
+- **`AndroidManifest.xml`**: el `<provider>` pasa de `androidx.core.content.FileProvider` a
+  `.log.LogFileProvider`. **La authority no cambia** (`${applicationId}.fileprovider`), así que no
+  hay que tocar nada más ni se rompen los permisos de lectura ya concedidos.
+- **`ui/docs/LogScreen.kt`**: al compartir, el Intent lleva además `EXTRA_SUBJECT` con el nombre del
+  fichero y `clipData = ClipData.newRawUri(file.name, uri)`. Sin el `clipData`, algunas apps mandan
+  el fichero con el nombre del `Uri` y sin tipo.
+- **No se renombra el registro a `.txt`**: sigue siendo `Barquitos.log` (y `BarquitosNNNN.log` los
+  rotados), aquí y en el móvil. Lo que estaba mal era el tipo que se anunciaba, no el nombre.
+
+### Comprobado
+
+- `LogProviderTest` (nueva, 2 pruebas): el activo, los rotados y la extensión en mayúsculas cuentan
+  como registro; `partida.sav`, `manual_usuario.md`, `log` a secas, `Barquitos.log.gz` y `null`, no.
+
 ## 27-11-2026 [1.2.1] — «Acerca de»: el móvil con su nombre bueno y el café a juego con la pantalla
 
 Petición de Javier **para todas sus apps** (hecho ya en Audio AyaTu 0.14.35 y en Rutas AyaTu). En

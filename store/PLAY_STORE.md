@@ -10,7 +10,7 @@ datos que se tratan, versión). Al final está la lista de comprobaciones antes 
 | Campo | Valor |
 |---|---|
 | `applicationId` | `com.ayatu.barquitos` |
-| `versionName` / `versionCode` | `1.2.1` / `6` |
+| `versionName` / `versionCode` | `1.2.2` / `7` |
 | `minSdk` | 24 (Android 7.0) |
 | `targetSdk` / `compileSdk` | 36 |
 | Formato de subida | Android App Bundle (`.aab`) |
@@ -156,10 +156,11 @@ para dos jugadores con el mismo WiFi. Estadísticas y medallas. Sin anuncios, si
 conexión.
 ```
 
-### Textos de la versión (notas de la versión 1.2.1)
+### Textos de la versión (notas de la versión 1.2.2)
 
-Para cuando acabe la revisión de la 1.0.0 (la 1.0.1, la 1.1.0, la 1.1.1 y la 1.2.0 quedaron
-descartadas sin subirse, así que estas notas cuentan todo lo que ha cambiado desde la 1.0.0).
+Para cuando acabe la revisión de la 1.0.0 (la 1.0.1, la 1.1.0, la 1.1.1, la 1.2.0 y la 1.2.1
+quedaron descartadas sin subirse, así que estas notas cuentan todo lo que ha cambiado desde la
+1.0.0).
 
 ```
 <es-ES>
@@ -167,6 +168,8 @@ descartadas sin subirse, así que estas notas cuentan todo lo que ha cambiado de
   reparte en dos columnas y se juega con ratón y teclado.
 - «Acerca de» más claro: el modelo del móvil bien escrito y la invitación al café a juego con la
   pantalla.
+- El registro se comparte como texto: al mandarlo por WhatsApp llega un «.log» que se lee, y no un
+  «.bin».
 - Aplausos de verdad al ganar la partida.
 - El botón del final dice ahora «Al puerto (reiniciar)», para que quede claro que vuelve al
   principio.
@@ -182,6 +185,7 @@ descartadas sin subirse, así que estas notas cuentan todo lo que ha cambiado de
   if the router drops the first one.
 - Desktop mode, tablets and landscape: the battle splits into two columns and plays with a mouse.
 - Tidier "About" screen: the phone model reads properly and the coffee card matches the screen.
+- Sharing the app log now sends a readable ".log" text file instead of a ".bin".
 </en-US>
 ```
 

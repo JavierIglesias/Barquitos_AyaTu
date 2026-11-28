@@ -42,9 +42,14 @@
             </intent-filter>
         </activity>
 
-        <!-- Para compartir el fichero de registro desde el visor. -->
+        <!--
+            Para compartir el fichero de registro desde el visor. Es el FileProvider de AndroidX
+            pero con una clase propia, que dice que un «.log» es texto: el de AndroidX saca el tipo
+            de la extensión, Android no conoce «.log» y contesta application/octet-stream, y
+            WhatsApp lo guardaba como «.bin». La authority no cambia.
+        -->
         <provider
-            android:name="androidx.core.content.FileProvider"
+            android:name=".log.LogFileProvider"
             android:authorities="${applicationId}.fileprovider"
             android:exported="false"
             android:grantUriPermissions="true">

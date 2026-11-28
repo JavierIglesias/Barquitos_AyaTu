@@ -1,5 +1,13 @@
 # Novedades
 
+## 28 de noviembre de 2026
+
+### 📄 El registro ya se comparte como texto
+
+Si mandabas el registro por WhatsApp, al otro lado llegaba un fichero **«.bin»** que no se podía
+abrir. Ahora llega como **`Barquitos.log`**, que es texto y se lee en cualquier parte. El nombre del
+fichero no cambia: sigue siendo `Barquitos.log`.
+
 ## 27 de noviembre de 2026
 
 ### 🔧 «Acerca de», más claro
