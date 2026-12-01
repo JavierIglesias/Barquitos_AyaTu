@@ -1,5 +1,14 @@
 # Novedades
 
+## 1 de diciembre de 2026
+
+### 🧭 «Ayuda y Versión», todo junto
+
+El pie del puerto tenía tres botones —**Manual**, **Novedades** y **Acerca de**— y ahora tiene uno
+solo: **Ayuda y Versión**. Dentro está lo de siempre: el manual, las novedades, la versión de la
+app, qué móvil es el tuyo, qué Android lleva y la invitación al café. Es la misma pantalla, con el
+mismo nombre, que en las demás apps de AyaTu.
+
 ## 28 de noviembre de 2026
 
 ### 📄 El registro ya se comparte como texto
@@ -30,8 +39,6 @@ escritorio**, la app se abre en una ventana que puedes mover y estirar, y se ada
   disparas a un lado, grande, y tu flota y el parte de batalla al otro.
 - Las pantallas de texto y los ajustes se quedan **centrados**, sin estirarse de borde a borde.
 - Con teclado, **Esc** vuelve atrás.
-- Con ratón no se pueden poner tres dedos, así que en **Acerca de** puedes **mantener pulsada la
-  línea de la versión** para abrir el registro.
 
 Lo mismo vale en una tablet, en un Chromebook y con el móvil tumbado.
 
@@ -44,9 +51,9 @@ Los de ayer estaban hechos por el propio programa y sonaban más a lluvia que a 
 
 ### El Registro ya no ocupa sitio en el puerto
 
-El pie de la pantalla de inicio se queda en **Manual**, **Novedades** y **Acerca de**. El registro
-sigue estando, y entero: se abre desde **Acerca de**, tocando la pantalla **con tres dedos a la
-vez** (el mismo gesto que en Rutas AyaTu y Audio AyaTu).
+El pie de la pantalla de inicio se queda en **Manual**, **Novedades** y **Acerca de**: el registro
+de la app ya no tiene botón propio, porque es una herramienta para resolver fallos y no algo del
+día a día.
 
 ## 18 de octubre de 2026
 

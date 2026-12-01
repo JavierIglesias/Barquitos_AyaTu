@@ -1,5 +1,58 @@
 # Historial de Cambios
 
+## 01-12-2026 [1.2.3] — «Ayuda y Versión», y el registro a siete toques en la versión
+
+Regla nueva de Javier **para todas las apps de AyaTu** (hecha primero en Paint 0.1.19 y apuntada en
+`~/.claude/CLAUDE.md`): la última entrada del menú principal se llama **«Ayuda y Versión»**, y el
+registro de eventos y el historial técnico se abren **tocando siete veces el texto de la versión**,
+el mismo gesto en todas las apps.
+
+**Por qué**: en Barquitos el registro se abría con **tres dedos** sobre «Acerca de», y además
+manteniendo pulsada la versión para quien va con ratón. Dos gestos distintos, ninguno igual al de
+las demás apps, y el pie del puerto con tres botones (Manual, Novedades, Acerca de) para cosas que
+casi nunca se tocan.
+
+### Cambiado
+
+- **`ui/common/ContadorDeToques.kt`** (nuevo): la cuenta de toques seguidos, **pura**, para poder
+  probarla en la JVM. `toca(ahora)` devuelve 0 al llegar a `TOQUES_PARA_ABRIR` (7, y reinicia la
+  cuenta), los que faltan a partir del tercer toque, y -1 mientras no haya que avisar. El hueco
+  máximo (2 s) se mide **entre un toque y el siguiente**, no desde el primero, así que se puede
+  tocar despacio sin perder la cuenta.
+- **`ui/about/AboutScreen.kt`**: la pantalla se llama «Ayuda y Versión» y se le añaden los accesos
+  al **manual** y a las **novedades**. El texto de la versión cuenta los toques con
+  `clickable(indication = null)` —así no hay ningún efecto visual— y al séptimo abre un diálogo
+  **«Registro e historial»** con las dos opciones; desde el tercero saca un Toast «Faltan N
+  toques», cancelando el anterior para que no se encolen. Fuera el `onMultiFingerTap(3)` y el
+  `combinedClickable` de mantener pulsada la versión.
+- **`ui/common/MultiFingerTap.kt`** (borrado), con su `ContadorDeDedos`: ya no queda ningún gesto
+  multitáctil en la app.
+- **`ui/home/HomeScreen.kt`**: el pie del puerto deja de tener **Manual**, **Novedades** y «Acerca
+  de» y se queda con una sola entrada, la última: **Ayuda y Versión**. Los documentos se abren
+  desde dentro.
+- **`MainActivity.kt`**: `AboutScreen` recibe `onManual`, `onNews`, `onLog` y `onHistorial`. El
+  **historial técnico pasa a ser alcanzable** desde la app: `DocKind.HISTORIAL` existía pero no
+  había manera de llegar a él, y su pantalla se titulaba «Registro» (ahora «Historial de cambios»).
+- **Cadenas** (`values` y `values-en`): `home_about` y `about_title` pasan a «Ayuda y Versión»
+  / «Help & Version», se añaden `about_dev_*` y `about_taps_*`, y se van `home_manual`, `home_news`
+  y `home_log`, que ya no se usan.
+
+### Comprobado
+
+- **`GestosTest` reescrita** (6 pruebas, antes 5 de los tres dedos): siete toques seguidos abren,
+  los dos primeros no avisan, desde el tercero dice cuántos faltan (4, 3, 2, 1, 0), una pausa de
+  más de 2 s vuelve a empezar la cuenta, al abrirse se reinicia (hacen falta otros siete) y tocar
+  despacio pero seguido (1,9 s entre toques) también vale.
+- `./gradlew --no-build-cache testDebugUnitTest`: **76 pruebas, 0 fallos**.
+- **No instalada en el móvil de Javier**: el Pixel no aparece en `adb devices`.
+
+### Sin tocar
+
+- El gesto **no se explica** en el manual ni en las novedades, que es la regla. En las novedades
+  solo se cuenta que el pie del puerto se queda en una entrada; del manual se han quitado los tres
+  dedos y el «mantén pulsada la versión» del modo escritorio, y de las novedades viejas (versiones
+  que nunca se publicaron) las dos frases que describían el gesto antiguo.
+
 ## 28-11-2026 [1.2.2] — El registro compartido llega como «.log» de texto, no como «.bin»
 
 Petición de Javier **para todas sus apps** (arreglado primero en Águeda 1.15.2). Al compartir el

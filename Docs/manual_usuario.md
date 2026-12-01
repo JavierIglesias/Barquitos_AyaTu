@@ -15,7 +15,8 @@ La pantalla principal es el puerto. Desde ahí sales a jugar:
 - **Seguir la partida** — aparece solo si dejaste una batalla a medias. La recupera tal y como
   estaba, aunque hayas cerrado la app o se haya apagado el móvil.
 
-Abajo tienes **Estadísticas**, **Ajustes** y, al pie, **Manual**, **Novedades** y **Acerca de**.
+Abajo tienes **Estadísticas**, **Ajustes** y, al pie, **Ayuda y Versión**, donde están el manual,
+las novedades, la versión de la app y el café.
 
 ---
 
@@ -155,32 +156,27 @@ lo que hay elegido sin necesidad de abrirlo.
   - *Vibración* — un toque corto al acertar, uno largo al hundir.
 - **Aspecto** — como el sistema, claro u oscuro.
 - **Tu nombre** — el que sale en la partida.
-- **Acerca de** — la versión, qué móvil es el tuyo, qué Android lleva y el café.
+- **Acerca de** — la versión y una línea de qué es el juego. El resto (manual, novedades, el
+  móvil, el Android y el café) está en **Ayuda y Versión**, al pie del puerto.
 
 ---
 
-## Registro, Novedades e Historial
+## Ayuda y Versión
 
+Es la última entrada del puerto, y dentro está todo lo que no es jugar:
+
+- **Manual de usuario** — esto que estás leyendo.
 - **Novedades** — lo que ha cambiado en cada versión, en lenguaje normal.
-- **Manual** — esto que estás leyendo.
-- **Acerca de** — la versión de la app, qué móvil es el tuyo («Google Pixel 9 Pro XL», marca y
-  modelo) y qué Android lleva con su nivel de API (lo que hace falta si hay que preguntar por un
-  fallo), y la invitación a un café al desarrollador. Es voluntario: no desbloquea nada, y el
-  enlace de pago se abre en el navegador, fuera de la app. Lo del móvil y el Android **solo se ve
-  ahí**: la app no lo envía a ningún sitio.
-- **Registro** — todo lo que va haciendo la app, con fecha y hora: arranques, partidas, flotas
-  colocadas, barcos hundidos, finales de partida, avisos y errores. Se guarda en ficheros de texto
-  que van rotando cuando se llenan (las flechas `‹` y `›` pasan de uno a otro).
-  - No tiene botón propio, para no llenar el puerto de cosas que casi nunca hacen falta: se abre
-    desde **Acerca de**, tocando la pantalla **con tres dedos a la vez**. Es el mismo gesto que en
-    Rutas AyaTu y Audio AyaTu.
-  - El icono de **copiar** mete todo el fichero en el portapapeles, para pegarlo en un chat.
-  - El de **compartir** manda el fichero entero, como texto: al otro lado llega un
-    `Barquitos.log` que se abre con cualquier cosa (antes WhatsApp lo guardaba como «.bin» y no
-    había manera de abrirlo).
-  - También puedes mantener pulsado el texto para seleccionar solo un trozo.
+- La **versión** de la app, qué **móvil** es el tuyo («Google Pixel 9 Pro XL», marca y modelo) y
+  qué **Android** lleva con su nivel de API: es justo lo que hace falta si hay que contar un fallo.
+  **Solo se ve ahí**: la app no lo envía a ningún sitio.
+- La invitación a un **café al desarrollador**. Es voluntario, no desbloquea nada, y el enlace de
+  pago se abre en el navegador, fuera de la app.
 
-Si algo va mal, lo primero que ayuda es el registro.
+Por su cuenta, la app va guardando un **registro** de todo lo que hace (arranques, partidas, flotas
+colocadas, barcos hundidos, avisos y errores) en ficheros de texto que van rotando cuando se
+llenan. No tienes que ocuparte de él: si algún día hay que mirarlo para resolver un fallo, te diré
+cómo abrirlo y cómo mandármelo (llega como un `Barquitos.log` que se lee en cualquier parte).
 
 ---
 
@@ -195,8 +191,6 @@ escritorio**, Barquitos AyaTu se abre en una ventana de ordenador, que puedes mo
 - El resto de pantallas se queda **centrado**: en un monitor grande, un texto de borde a borde no
   hay quien lo lea.
 - Con **teclado**, la tecla **Esc** vuelve atrás.
-- Con **ratón** no hay tres dedos: para abrir el registro, **mantén pulsada la línea de la versión**
-  en «Acerca de».
 - El modo escritorio lo pone Android, no la app: en los Pixel aparece al conectar la pantalla
   (según el modelo y la versión hay que activarlo en **Ajustes → Sistema**, o en Opciones de
   desarrollador → «modo escritorio»).

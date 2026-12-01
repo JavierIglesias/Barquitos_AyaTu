@@ -10,7 +10,7 @@ datos que se tratan, versión). Al final está la lista de comprobaciones antes 
 | Campo | Valor |
 |---|---|
 | `applicationId` | `com.ayatu.barquitos` |
-| `versionName` / `versionCode` | `1.2.2` / `7` |
+| `versionName` / `versionCode` | `1.2.3` / `8` |
 | `minSdk` | 24 (Android 7.0) |
 | `targetSdk` / `compileSdk` | 36 |
 | Formato de subida | Android App Bundle (`.aab`) |
@@ -156,11 +156,11 @@ para dos jugadores con el mismo WiFi. Estadísticas y medallas. Sin anuncios, si
 conexión.
 ```
 
-### Textos de la versión (notas de la versión 1.2.2)
+### Textos de la versión (notas de la versión 1.2.3)
 
-Para cuando acabe la revisión de la 1.0.0 (la 1.0.1, la 1.1.0, la 1.1.1, la 1.2.0 y la 1.2.1
-quedaron descartadas sin subirse, así que estas notas cuentan todo lo que ha cambiado desde la
-1.0.0).
+Para cuando acabe la revisión de la 1.0.0 (la 1.0.1, la 1.1.0, la 1.1.1, la 1.2.0, la 1.2.1 y la
+1.2.2 quedaron descartadas sin subirse, así que estas notas cuentan todo lo que ha cambiado desde
+la 1.0.0).
 
 ```
 <es-ES>
@@ -170,6 +170,8 @@ quedaron descartadas sin subirse, así que estas notas cuentan todo lo que ha ca
   pantalla.
 - El registro se comparte como texto: al mandarlo por WhatsApp llega un «.log» que se lee, y no un
   «.bin».
+- El pie del puerto se queda en una sola entrada, «Ayuda y Versión», con el manual, las novedades,
+  la versión y el café dentro.
 - Aplausos de verdad al ganar la partida.
 - El botón del final dice ahora «Al puerto (reiniciar)», para que quede claro que vuelve al
   principio.
@@ -186,6 +188,8 @@ quedaron descartadas sin subirse, así que estas notas cuentan todo lo que ha ca
 - Desktop mode, tablets and landscape: the battle splits into two columns and plays with a mouse.
 - Tidier "About" screen: the phone model reads properly and the coffee card matches the screen.
 - Sharing the app log now sends a readable ".log" text file instead of a ".bin".
+- The home screen now ends in a single "Help & Version" entry holding the manual, what's new, the
+  version and the coffee card.
 </en-US>
 ```
 
@@ -222,6 +226,15 @@ mismo en todas las apps de AyaTu). Comprobado contra la **política de pagos de 
   **clasificación de contenido**. La ficha no debe anunciarlo como «compra».
 - En la ficha no se dice que la app tenga compras; la **descripción completa** sigue diciendo que
   es gratis, sin anuncios y sin compras, lo cual es cierto.
+
+### El registro y el historial no están a la vista
+
+La pantalla de ayuda se llama **«Ayuda y Versión»** y enseña el manual, las novedades, la versión,
+el móvil y el café. El **registro de eventos** y el **historial técnico** son para resolver fallos
+y no tienen botón: se abren tocando **siete veces** el texto de la versión, como las opciones de
+desarrollador de Android. No es contenido oculto que haya que declarar en la ficha —no hay funciones
+de pago, ni contenido para adultos, ni nada que cambie la clasificación—, solo una herramienta de
+soporte; por eso no se describe en el manual ni en las novedades.
 
 ### El móvil y la versión de Android en «Acerca de»
 

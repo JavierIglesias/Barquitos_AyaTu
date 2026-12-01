@@ -21,11 +21,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.Anchor
 import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.NewReleases
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Wifi
@@ -68,8 +66,6 @@ fun HomeScreen(
     onResume: () -> Unit,
     onStats: () -> Unit,
     onSettings: () -> Unit,
-    onManual: () -> Unit,
-    onNews: () -> Unit,
     onAbout: () -> Unit,
 ) {
     val settings by appViewModel.settings.collectAsStateWithLifecycle()
@@ -200,20 +196,9 @@ fun HomeScreen(
 
             Spacer(Modifier.height(2.dp))
 
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                TextButton(onClick = onManual) {
-                    Icon(Icons.AutoMirrored.Filled.MenuBook, contentDescription = null)
-                    Spacer(Modifier.width(4.dp))
-                    Text(stringResource(R.string.home_manual))
-                }
-                TextButton(onClick = onNews) {
-                    Icon(Icons.Default.NewReleases, contentDescription = null)
-                    Spacer(Modifier.width(4.dp))
-                    Text(stringResource(R.string.home_news))
-                }
-            }
-
-            // El Registro ya no está aquí: se abre con tres dedos desde «Acerca de».
+            // La última entrada del puerto, igual que en las demás apps de AyaTu: dentro están el
+            // manual, las novedades, la versión y el café. El registro y el historial técnico no
+            // tienen botón: se abren tocando siete veces la versión.
             TextButton(onClick = onAbout) {
                 Icon(Icons.Default.Info, contentDescription = null)
                 Spacer(Modifier.width(4.dp))

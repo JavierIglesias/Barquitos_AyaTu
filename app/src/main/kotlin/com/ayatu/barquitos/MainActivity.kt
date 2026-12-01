@@ -91,8 +91,6 @@ private fun BarquitosApp() {
                     },
                     onStats = { navController.navigate(Routes.STATS) },
                     onSettings = { navController.navigate(Routes.SETTINGS) },
-                    onManual = { navController.navigate(Routes.docs(DocKind.MANUAL)) },
-                    onNews = { navController.navigate(Routes.docs(DocKind.NOVEDADES)) },
                     onAbout = { navController.navigate(Routes.ABOUT) },
                 )
             }
@@ -160,7 +158,10 @@ private fun BarquitosApp() {
             composable(Routes.ABOUT) {
                 AboutScreen(
                     onBack = { navController.popBackStack() },
+                    onManual = { navController.navigate(Routes.docs(DocKind.MANUAL)) },
+                    onNews = { navController.navigate(Routes.docs(DocKind.NOVEDADES)) },
                     onLog = { navController.navigate(Routes.LOG) },
+                    onHistorial = { navController.navigate(Routes.docs(DocKind.HISTORIAL)) },
                 )
             }
 
@@ -174,7 +175,7 @@ private fun BarquitosApp() {
                 val title = when (kind) {
                     DocKind.MANUAL -> stringResource(R.string.docs_manual)
                     DocKind.NOVEDADES -> stringResource(R.string.docs_news)
-                    DocKind.HISTORIAL -> stringResource(R.string.home_log)
+                    DocKind.HISTORIAL -> stringResource(R.string.about_dev_history)
                 }
                 DocsScreen(kind = kind, title = title, onBack = { navController.popBackStack() })
             }

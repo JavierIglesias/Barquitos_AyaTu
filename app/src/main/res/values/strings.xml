@@ -12,10 +12,7 @@
     <string name="home_resume_desc">Tienes una batalla a medias</string>
     <string name="home_stats">Estadísticas</string>
     <string name="home_settings">Ajustes</string>
-    <string name="home_manual">Manual</string>
-    <string name="home_news">Novedades</string>
-    <string name="home_log">Registro</string>
-    <string name="home_about">Acerca de</string>
+    <string name="home_about">Ayuda y Versión</string>
     <string name="home_rules">Reglas</string>
 
     <!-- Configuración de la partida -->
@@ -156,13 +153,21 @@
     <string name="wifi_rival_placing">El rival está colocando su flota…</string>
 
     <!-- Documentos y registro -->
-    <string name="about_title">Acerca de</string>
+    <string name="about_title">Ayuda y Versión</string>
     <string name="about_version">Versión</string>
     <string name="about_device">Móvil</string>
     <string name="about_android">Android</string>
     <string name="about_coffee_title">¿Te gusta la app?</string>
     <string name="about_coffee_desc">Invita a un café al desarrollador</string>
     <string name="about_no_ads">Sin anuncios, sin compras y sin cuentas.</string>
+    <!-- Registro e historial: se abren tocando siete veces la versión (no se explica al usuario). -->
+    <string name="about_dev_title">Registro e historial</string>
+    <string name="about_dev_log">Registro de eventos</string>
+    <string name="about_dev_log_desc">Lo que ha hecho la app, con fecha y hora</string>
+    <string name="about_dev_history">Historial de cambios</string>
+    <string name="about_dev_history_desc">Cambios técnicos de cada versión</string>
+    <string name="about_taps_one">Falta 1 toque</string>
+    <string name="about_taps_left">Faltan %1$d toques</string>
     <string name="docs_manual">Manual de usuario</string>
     <string name="docs_news">Novedades</string>
     <string name="log_title">Registro</string>
